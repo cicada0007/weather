@@ -15,6 +15,8 @@ dist/
 coverage/
 
 # Local tooling
+.vercel/
+.env.local
 .DS_Store
 ._*
 *.log
