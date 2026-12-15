@@ -23,6 +23,14 @@ class UpstreamServiceTests(SimpleTestCase):
         self.assertIn("WeatherAwareTruckRouting", kwargs["headers"]["User-Agent"])
         self.assertEqual(kwargs["timeout"], (5, 25))
 
+    def test_upstream_does_not_retry_read_timeouts(self):
+        self.response.json.return_value = []
+        geocode_place("Chicago")
+        retry = self.session.mount.call_args.args[1].max_retries
+        self.assertEqual(retry.total, 2)
+        self.assertEqual(retry.connect, 1)
+        self.assertEqual(retry.read, 0)
+
     def test_osrm_alternatives_and_lat_lng_conversion(self):
         self.response.json.return_value = {
             "code": "Ok",

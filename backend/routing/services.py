@@ -13,17 +13,18 @@ logger = logging.getLogger(__name__)
 
 
 def get_json(url, *, params=None, headers=None, service="upstream service"):
-    """Perform one GET with explicit timeouts and at most two safe retries."""
+    """Perform one GET with explicit timeouts and bounded safe retries."""
     retry = Retry(
         total=2,
-        connect=2,
-        read=2,
+        connect=1,
+        read=0,
         status=2,
         backoff_factor=0.2,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=frozenset(("GET",)),
         raise_on_status=False,
     )
+    logger.info("%s request started", service)
     try:
         with requests.Session() as session:
             session.mount("https://", HTTPAdapter(max_retries=retry))
