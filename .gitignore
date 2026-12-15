@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv*/
+venv/
+artifacts/
+.env
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Local tooling
+.DS_Store
+._*
+*.log
+.idea/
+.vscode/
